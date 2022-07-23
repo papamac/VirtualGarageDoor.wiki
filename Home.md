@@ -241,7 +241,7 @@ To fulfill its garage door activation function, the multisensor is mounted on
 the actuator arm that is connected to the door (see Figure 4). Activation of
 the door for either opening or closing gives the multisensor a good shake and
 the tamper sensor turns on (vs-on). When the door reaches a stationary state
-(open, closed, or stopped), the plugin waits for a user specified time to
+(open, closed, or stopped), the plugin waits for a user-specified time to
 permit residual shaking. It then sends a turnOff command to reset the tamper
 sensor, allowing it to turn on at the next door activation. The vs-off event
 resulting from the turnOff command is ignored.
