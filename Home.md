@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/doubleDoor.png)
 
-GitHub release v1.0.2, July 25, 2022
+GitHub release v1.0.3, July 27, 2022
 
 ## 1. Overview ##
 
