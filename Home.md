@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/doubleDoor.png)
 
-GitHub release v1.0.3, July 27, 2022
+GitHub release v1.0.4, August 5, 2022
 
 ## 1. Overview ##
 
@@ -400,7 +400,38 @@ The bottom line is: choose what works best for you in terms of sensors and
 desired performance. The Virtual Garage Door plugin is designed to flexibly
 accommodate your needs.
 
-# 6. User Notes ##
+# 6. Plugin and Device Configuration ##
+
+The Virtual Garage Door plugin is easy to configure. Notes in the configuration
+user interfaces should provide all the guidance that you will need.
+
+### Plugin Configuration ###
+
+The following figure shows the plugin configuration GUI. It is used to select
+the plugin logging level and a debug logging option.
+
+![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure6.png)
+
+### Opener Device Configuration ###
+
+The following figure shows a Virtual Garage Door opener device configuration
+GUI immediately after device creation. There are no monitored devices selected.
+
+![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure7.png)
+
+This figure shows the opener device configuration GUI after all four monitored
+devices have been selected.
+
+![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure8.png)
+
+### HomeKit Accessory Server Configuration
+
+This figure shows the HomeKit Accessory Server device configuration GUI with
+the Virtual Garage Door opener device configured.
+
+![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure9.png)
+
+## 7. User Notes ##
 
 ### Travel Timer Event Timing ###
 
@@ -416,31 +447,9 @@ timer is restarted mid-cycle. The normal travel time is too long for the
 partial movement of the door. If you find yourself waiting for an expiration
 driven state change, just be patient. It will happen in a couple of seconds.
 
-### Plugin and Opener Device Configuration ###
 
-The Virtual Garage Door plugin is easy to configure. Notes in the configuration
-user interfaces should provide all the guidance that you will need. The
-following figure shows the plugin configuration GUI. It is used to select the
-plugin logging level and a debug logging option.
+### Safety Issue - Unattended Operation ###
 
-![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure6.png)
-
-The following figure shows a Virtual Garage Door opener device configuration
-GUI immediately after device creation. There are no monitored devices selected.
-
-![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure7.png)
-
-This figure shows the opener device configuration GUI after all four monitored
-devices have been selected.
-
-![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure8.png)
-
-This figure shows the HomeKit Accessory Server device configuration GUI with
-the Virtual Garage Door opener device configured.
-
-![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure9.png)
-
-## 7. Safety Issue - Unattended Operation ##
 **Unattended operation is defined as activation of the garage door opener when
 the person (or software) causing the activation has no line of sight to the
 door. There is an obvious physical injury or entrapment issue for any person
@@ -448,8 +457,9 @@ that may be in the garage or near/under the door during unattended
 opening/closing. The US Consumer Product Safety Commission has specified a
 number of requirements for unattended operation of residential garage doors.
 These include flashing lights and audio alarm signals for five seconds before
-the unattended activation. Details are available online at
-<https://ecfr.io/Title-16/Section-1211.14>.**
+the unattended activation. Details are available in the electronic Code of
+Federal Regulations (eCFR) at
+[Title 16 § 1211.14 - Unattended operation requirements](https://www.ecfr.gov/current/title-16/chapter-II/subchapter-B/part-1211/subpart-A/section-1211.14).**
 
 **When using the Virtual Garage Door plugin with an activation relay there
 is nothing to prohibit unattended operation. It is up to the user (you) to do
