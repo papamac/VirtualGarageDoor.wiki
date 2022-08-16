@@ -1,8 +1,8 @@
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/doubleDoor.png)
 
-GitHub release v1.0.4, August 5, 2022
+GitHub release v1.0.5, August 16, 2022
 
-## 1. Overview ##
+## 1. Overview
 
 The Virtual Garage Door plugin monitors one or more Indigo devices to track the
 garage door motion as it moves through its operational cycles. The plugin
@@ -22,19 +22,18 @@ Virtual Garage Door opener devices are compatible with the HomeKit Bridge
 plugin and Siri. After setup, you can say "Hey Siri, check the garage doors" or
 "Hey Siri, open the garage main door".
 
-## 2. Theory of Operation ##
+## 2. Design
 
-The end-to-end operation of the Virtual Garage Door plugin and its supporting
-plugins/devices is illustrated in Figure 1. It shows the data flow between the
-various Indigo plugins and z-wave drivers (yellow) and the Indigo device
-objects (green) that are needed for the overall Virtual Garage Door operation.
-All interaction between the Virtual Garage Door plugin and other plugin/driver
-software occurs through the attributes and methods of the Indigo device
-objects.
+The design of the Virtual Garage Door plugin is illustrated in Figure 1. It
+shows the data flow between the various Indigo plugins and z-wave drivers
+(yellow) and the Indigo device objects (green) that are needed for the overall
+Virtual Garage Door operation. All interaction between the Virtual Garage Door
+plugin and other plugin/driver software occurs through the attributes and
+methods of the Indigo device objects.
 
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure1.png)
 
-### Virtual Garage Door Plugin and Opener Devices ###
+### 2.1 Virtual Garage Door Plugin and Opener Devices
 
 The Virtual Garage Door plugin creates opener devices using GUIs specified in
 the Devices.xml. The GUIs allow the user to specify the door travel time and
@@ -69,7 +68,7 @@ or toggle actions.  It does this through callback methods that invoke relay
 actions to activate the opener. The plugin also responds to device actions
 (turn on, turn off, toggle) and a universal status request.
 
-### Other Plugins and Monitored Devices ###
+### 2.2 Other Plugins and Monitored Devices
 
 For completeness, Figure 1 shows the other plugins and devices that support the
 Virtual Garage Door plugin.  Monitored devices are managed by their plugins
@@ -87,7 +86,7 @@ is activated by Indigo, the HomeKit accessory will infer opening and closing
 states as well. It's confusing. The HomeKit Bridge plugin should use the
 doorStatus in the opener device's states dictionary.
 
-## 3. Physical Door Events, States, and Transitions ##
+## 3. Physical Door Events, States, and Transitions
 
 A conventional garage door/opener is illustrated if Figure 2 along with a
 description of the physical events that drive the door's operational cycles.
@@ -123,7 +122,7 @@ door moves through an operational cycle. The transitions depend on the event
 and the current state of the opener. Note the difference in responding to the
 interrupt event when it occurs in the opening and closing states.
 
-## 4. Sensor and Control Devices ##
+## 4. Sensor and Control Devices
 
 The functions of the Virtual Garage Door plugin are (1) to track the state of
 the physical garage door through all its operational cycles and (2) to control
@@ -152,7 +151,7 @@ their events in detail.
 
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/table1.png)
 
-### activation relay (ar)
+### 4.1 activation relay (ar)
 
 The activation relay is a normally open relay that is connected across the two
 wires of the activation wall switch. It is used in a momentary contact mode to
@@ -164,7 +163,7 @@ second. The plugin is hard coded to use the global AR_CLOSURE_TIME of 1 second.
 The activation relay permits unattended operation of the door by the plugin.
 Unattended operation of a residential garage door is permitted only with
 accompanying audible and visible alarms. See the safety issue discussion in
-Section 7.
+Section 7.2.
 
 In addition to serving as an opening/closing control device, the activation
 relay serves as an activation monitoring sensor. The ar-on event is the
@@ -176,7 +175,7 @@ RF remote and there will be no ar-on event. This requires the plugin to monitor
 all potential activation sensors to ensure accurate tracking. Note that the
 ar-off event is not needed and is ignored.
 
-### closed sensor (cs) ###
+### 4.2 closed sensor (cs)
 
 The closed sensor is a device whose on/off state is on when the door is stopped
 and fully closed, and off otherwise.  It may be a z-wave/wired/custom contact
@@ -206,7 +205,7 @@ The cs-off event indicates an opening activation. The cs-on event indicates
 that the door is closed. This event is useful in re-syncing the tracking state
 with the physical door state if tracking fails.
 
-### open sensor (os) ###
+### 4.3 open sensor (os)
 
 The open sensor is a device whose on/off state is on when the door is stopped
 and fully open.  Like the closed sensor, it may be a z-wave/wired/custom
@@ -227,7 +226,7 @@ re-syncing the tracking state with the physical door state if tracking fails.
 This failure recovery feature makes it highly desirable to have a closed
 sensor, an open sensor, or both in your monitored device configuration.
 
-### vibration sensor (vs) ###
+### 4.4 vibration sensor (vs)
 
 The vibration sensor is an alternative activation sensor for use when other
 options are unavailable (e.g., no activation relay, the user prefers button/RF
@@ -249,7 +248,7 @@ resulting from the turnOff command is ignored.
 It is conceivable that a false vs-on event could occur when the door has not
 been activated. This, however, has not happened during extensive testing.
 
-### travel timer (tt) ###
+### 4.5 travel timer (tt)
 
 The travel timer is an Indigo Timers and Pesters plugin device. A unique timer
 device is created by the Virtual Garage Door plugin for each door opener device
@@ -276,7 +275,7 @@ These conditional events are distinguished from a normal tt-off event using
 unique event names (see Table 1). tt-off&!cs means tt-off and no closed sensor.
 tt-off&!os means tt-off and no open sensor.
 
-# 5. Door State Tracking ##
+# 5. Door State Tracking
 
 This section describes the details of how the plugin tracks physical door
 states using a sequence of monitored device events. It also describes eight use
@@ -286,7 +285,7 @@ configuration and the use cases. Finally, this section uses the performance
 predictions to guide the user in selecting the best monitored devices for his
 situation.
 
-### Virtual Door State Transitions ###
+### 5.1 Virtual Door State Transitions
 
 In Section 3, Figure 3 showed how _physical door states_ transition from one to
 another in response to _real world events_. In this section, Figure 5 shows how
@@ -325,7 +324,7 @@ will always transition to open (transitions 5, 24, and 29). This logic is based
 on the premise that the cs-on and os-on are reliable events that end in the
 closed/open state regardless of whatever happened previously.
 
-### Use Cases ###
+### 5.2 Use Cases
 
 A major decision in deploying the Virtual Garage Door plugin is whether to
 include an activation relay. Including it has the advantage of being able to
@@ -348,7 +347,7 @@ closing, (3) interrupted opening, and (4) interrupted closing. Thus, there are
 a total of eight use cases for tracking performance assessment: non-ar normal
 opening, non-ar normal closing, and so on.
 
-### Door State Tracking Performance ###
+### 5.3 Door State Tracking Performance
 
 The door state tracking performance is a measure of how well the _virtual state
 track_ determined from the sequence of monitored device events matches the
@@ -376,7 +375,7 @@ vs) is generally poor. Performance is improved with any of the two-sensor
 combinations, but only the (cs, os, vs) combination provides accurate
 performance for all use cases.
 
-### Monitored Device Selection ###
+### 5.4 Monitored Device Selection
 
 Selection of the monitored device configuration is an individual decision. A
 general rule is to use the sensors that you already have and use Table 2 to
@@ -400,19 +399,19 @@ The bottom line is: choose what works best for you in terms of sensors and
 desired performance. The Virtual Garage Door plugin is designed to flexibly
 accommodate your needs.
 
-# 6. Plugin and Device Configuration ##
+# 6. Plugin and Device Configuration
 
 The Virtual Garage Door plugin is easy to configure. Notes in the configuration
 user interfaces should provide all the guidance that you will need.
 
-### Plugin Configuration ###
+### 6.1 Plugin Configuration
 
 The following figure shows the plugin configuration GUI. It is used to select
 the plugin logging level and a debug logging option.
 
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure6.png)
 
-### Opener Device Configuration ###
+### 6.2 Opener Device Configuration
 
 The following figure shows a Virtual Garage Door opener device configuration
 GUI immediately after device creation. There are no monitored devices selected.
@@ -424,16 +423,16 @@ devices have been selected.
 
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure8.png)
 
-### HomeKit Accessory Server Configuration
+### 6.3 HomeKit Accessory Server Configuration
 
 This figure shows the HomeKit Accessory Server device configuration GUI with
 the Virtual Garage Door opener device configured.
 
 ![](https://raw.githubusercontent.com/papamac/VirtualGarageDoor/master/files/figure9.png)
 
-## 7. User Notes ##
+## 7. User Notes
 
-### Travel Timer Event Timing ###
+### 7.1 Travel Timer Event Timing
 
 It is essential that the open/close travel time is slightly longer (~0.1-0.2
 sec) than the actual time required for the door to complete a cycle. This
@@ -448,7 +447,7 @@ partial movement of the door. If you find yourself waiting for an expiration
 driven state change, just be patient. It will happen in a couple of seconds.
 
 
-### Safety Issue - Unattended Operation ###
+### 7.2 Safety Issue - Unattended Operation
 
 **Unattended operation is defined as activation of the garage door opener when
 the person (or software) causing the activation has no line of sight to the
